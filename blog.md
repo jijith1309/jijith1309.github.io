@@ -1,40 +1,33 @@
 ---
-title: Blog
+title: Writing
 layout: default
-nav: Blog
-nav_order: 1
-description: "Practical notes from a .NET developer in Kochi, Kerala — on .NET, Angular, Azure, and AI."
+permalink: /blog/
+description: "Notes from building small AI samples in .NET: Azure AI Foundry, Semantic Kernel, agents, RAG and running models locally."
 ---
 
-<div class="post-header">
-  <div class="container">
-    <div class="col-lg-8">
-      <h1 class="post-title">Blog</h1>
-      <p class="post-meta">Practical notes from a developer in Kochi, Kerala — .NET, Angular, Azure, and AI.</p>
-    </div>
-  </div>
-</div>
+<div class="wrap">
+  <header class="page-head">
+    <h1>Writing</h1>
+    <p>Each post comes from a small sample I built to see how something actually behaves. The code for all of them is on <a href="https://github.com/jijith1309/ai-apps-collection">GitHub</a>.</p>
+  </header>
 
-<div class="container my-5">
-  {% if site.posts.size > 0 %}
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-    {% for post in site.posts %}
-    <div class="col">
-      <div class="blog-card h-100">
-        <div class="card-body d-flex flex-column">
-          <p class="blog-cat mb-1">{{ post.categories | first | default: "Blog" | upcase }}</p>
-          <h5 class="mb-2" style="font-size:1rem;font-weight:700;color:#1e293b">{{ post.title }}</h5>
-          <p class="text-muted mb-3 flex-grow-1" style="font-size:0.88rem;line-height:1.6">{{ post.excerpt | strip_html | truncate: 140 }}</p>
-          <div class="d-flex justify-content-between align-items-center mt-auto">
-            <span class="blog-date">{{ post.date | date: "%b %d, %Y" }}</span>
-            <a href="{{ post.url | relative_url }}" class="fw-semibold text-decoration-none" style="color:#4f46e5;font-size:0.88rem">Read &rarr;</a>
-          </div>
+  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in years %}
+  <section class="year-group" aria-labelledby="y{{ year.name }}">
+    <h2 id="y{{ year.name }}">{{ year.name }}</h2>
+    <ul class="post-list">
+      {% for post in year.items %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b" }}</time>
+        <div>
+          <a class="post-list__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 28 }}</p>
         </div>
-      </div>
-    </div>
-    {% endfor %}
-  </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
   {% else %}
-  <p class="text-muted">No posts yet. Check back soon.</p>
-  {% endif %}
+  <p>Nothing here yet.</p>
+  {% endfor %}
 </div>

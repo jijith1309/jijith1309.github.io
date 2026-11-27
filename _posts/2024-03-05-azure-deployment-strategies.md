@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Azure Deployment Strategies for Modern Applications"
+image: /assets/img/og/azure-deployment-strategies.png
 date: 2024-03-05 09:15:00 +0530
 author: "Jijith MS"
 tags: [azure, cloud, devops, deployment]

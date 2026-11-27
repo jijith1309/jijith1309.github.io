@@ -2,18 +2,12 @@
 # front matter
 ---
 
-// add color at page top
-$top-border: #4f46e5;
-
-// Tweak body text and link color
-$text-color: #1e293b !default;
-$link-color: #4f46e5 !default;
-$base-font-size: 1.05rem;
+// Template variables (colours are also defined as CSS custom properties in _custom.scss)
+$text-color: #1e2a2b !default;
+$link-color: #1d5b4e !default;
 
 // page narrow size
 $container-narrow: 750px;
-// limit base container size to make reading easier
-//$container-max: 750px;
 
 // Import partials.
 @import

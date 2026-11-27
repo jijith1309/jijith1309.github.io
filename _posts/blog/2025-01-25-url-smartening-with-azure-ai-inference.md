@@ -1,5 +1,6 @@
 ---
 title: "Making URLs Smarter with Azure AI Inference"
+image: /assets/img/og/url-smartening-with-azure-ai-inference.png
 date: 2025-01-25
 layout: post
 categories: [blog]

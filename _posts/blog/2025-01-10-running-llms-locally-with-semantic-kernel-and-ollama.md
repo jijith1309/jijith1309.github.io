@@ -1,5 +1,6 @@
 ---
 title: "Running LLMs Locally with Semantic Kernel and Ollama"
+image: /assets/img/og/running-llms-locally-with-semantic-kernel-and-ollama.png
 date: 2025-01-10
 layout: post
 categories: [blog]

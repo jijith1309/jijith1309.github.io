@@ -1,5 +1,6 @@
 ---
 title: "Talking to Your Database in Plain English"
+image: /assets/img/og/talking-to-your-database-in-plain-english.png
 date: 2025-03-01
 layout: post
 categories: [blog]

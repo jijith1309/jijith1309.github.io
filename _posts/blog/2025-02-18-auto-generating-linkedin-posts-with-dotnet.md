@@ -1,5 +1,6 @@
 ---
 title: "Auto-generating LinkedIn Posts with .NET — Lazy or Smart?"
+image: /assets/img/og/auto-generating-linkedin-posts-with-dotnet.png
 date: 2025-02-18
 layout: post
 categories: [blog]

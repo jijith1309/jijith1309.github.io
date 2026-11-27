@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Angular Best Practices for Scalable Applications"
+image: /assets/img/og/angular-best-practices.png
 date: 2024-02-10 14:20:00 +0530
 author: "Jijith MS"
 tags: [angular, typescript, frontend, spa]

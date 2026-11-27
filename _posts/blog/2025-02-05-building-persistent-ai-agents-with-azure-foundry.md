@@ -1,5 +1,6 @@
 ---
 title: "Building Persistent AI Agents with Azure AI Foundry"
+image: /assets/img/og/building-persistent-ai-agents-with-azure-foundry.png
 date: 2025-02-05
 layout: post
 categories: [blog]

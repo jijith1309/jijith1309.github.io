@@ -1,14 +1,11 @@
-<footer class="mt-auto">
-  <div class="container py-4">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-      <p class="mb-0" style="color:#94a3b8;font-size:0.9rem">
-        <a href="{{ '/' | relative_url }}">{{ site.title }}</a> &nbsp;·&nbsp; Built with Jekyll &amp; Bootstrap
-      </p>
-      <div class="d-flex gap-4">
-        <a href="mailto:jijith1309@gmail.com" style="color:#94a3b8;text-decoration:none;font-size:0.88rem">Email</a>
-        <a href="https://www.linkedin.com/in/jijith-ms-89082492/" target="_blank" style="color:#94a3b8;text-decoration:none;font-size:0.88rem">LinkedIn</a>
-        <a href="https://github.com/jijith1309" target="_blank" style="color:#94a3b8;text-decoration:none;font-size:0.88rem">GitHub</a>
-      </div>
-    </div>
+<footer class="site-footer mt-auto">
+  <div class="wrap site-footer__inner">
+    <p>Written in Kochi, mostly on rainy evenings. &copy; {{ site.time | date: "%Y" }} {{ site.author }}</p>
+    <ul class="footer-links">
+      <li><a href="mailto:{{ site.email }}">Email</a></li>
+      <li><a href="{{ site.linkedin }}">LinkedIn</a></li>
+      <li><a href="{{ site.github }}">GitHub</a></li>
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+    </ul>
   </div>
 </footer>

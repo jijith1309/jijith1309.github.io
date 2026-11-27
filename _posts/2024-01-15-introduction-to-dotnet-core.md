@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Introduction to .NET Core Development"
+image: /assets/img/og/introduction-to-dotnet-core.png
 date: 2024-01-15 10:30:00 +0530
 author: "Jijith MS"
 tags: [dotnet, core, programming, backend]

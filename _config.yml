@@ -1,11 +1,18 @@
 title: Jijith MS
+tagline: .NET developer in Kochi, writing about AI experiments
 author: Jijith MS
 email: jijith1309@gmail.com
 description: >-
-  Senior .NET Developer from Kochi, Kerala. Building with .NET Core, Angular & Azure. Exploring GenAI.
+  I build .NET and Angular products in Kochi, Kerala, and write about the AI
+  experiments I try along the way: Azure AI Foundry, Semantic Kernel, agents and RAG.
 baseurl: ""
 url: "https://jijith1309.github.io"
 year: 2025
+
+# Social
+linkedin: https://www.linkedin.com/in/jijithms/
+github: https://github.com/jijith1309
+og_image: /assets/img/og/default.png
 
 theme: minima
 

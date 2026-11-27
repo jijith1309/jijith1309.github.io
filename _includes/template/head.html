@@ -1,12 +1,53 @@
+{%- comment -%} Page metadata. Posts set `description` (or `excerpt`) and optionally `image` in front matter. {%- endcomment -%}
+{%- assign is_post = false -%}{%- if page.layout == "post" -%}{%- assign is_post = true -%}{%- endif -%}
+{%- if page.url == "/" -%}
+  {%- assign meta_title = site.title | append: " — " | append: site.tagline -%}
+{%- elsif page.title -%}
+  {%- assign meta_title = page.title -%}
+{%- else -%}
+  {%- assign meta_title = site.title -%}
+{%- endif -%}
+{%- assign meta_desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 200 -%}
+{%- assign meta_image = page.image | default: site.og_image | absolute_url -%}
+{%- assign meta_url = page.url | replace: "index.html", "" | absolute_url -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-{% if site.description %}<meta name="description" content="{{ site.description }}">{% endif %}
-{% if site.author %}<meta name="author" content="{{ site.author }}">{% endif %}
-<!-- built with bootstrap5-template https://github.com/thecdil/bootstrap5-template -->
-<meta name="generator" content="thecdil/bootstrap5-template">
+<title>{% if page.title and page.url != "/" %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ meta_desc | escape }}">
+<meta name="author" content="{{ site.author }}">
+<link rel="canonical" href="{{ meta_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+
+<!-- Open Graph (LinkedIn, Facebook, WhatsApp, Slack) -->
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="{% if is_post %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ meta_title | escape }}">
+<meta property="og:description" content="{{ meta_desc | escape }}">
+<meta property="og:url" content="{{ meta_url }}">
+<meta property="og:image" content="{{ meta_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ meta_title | escape }}">
+<meta property="og:locale" content="en_IN">
+{%- if is_post %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<meta property="article:author" content="{{ site.linkedin }}">
+{%- for tag in page.tags %}
+<meta property="article:tag" content="{{ tag }}">
+{%- endfor %}
+{%- endif %}
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta_title | escape }}">
+<meta name="twitter:description" content="{{ meta_desc | escape }}">
+<meta name="twitter:image" content="{{ meta_image }}">
+
 <link rel="shortcut icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Mona+Sans:wght@400..800&family=JetBrains+Mono:wght@400;600&display=swap">
 
 <link rel="stylesheet" href="{{ '/assets/lib/bootstrap.min.css' | relative_url }}">
 {% if page.head %}{% include {{ page.head }} %}{% endif %}
@@ -15,4 +56,3 @@
 
 {% if site.noindex == true or page.noindex == true %}<meta name="robots" content="noindex">{% endif %}
 {% include template/analytics.html %}
-<!-- Last build date: {{ site.time | date: "%Y-%m-%d" }} -->

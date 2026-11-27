@@ -1,5 +1,6 @@
 ---
 title: "Scoring Leads with the Microsoft Decision Model in .NET"
+image: /assets/img/og/scoring-leads-with-microsoft-decision-model.png
 date: 2026-11-27
 layout: post
 categories: [blog]
@@ -15,7 +16,7 @@ The Microsoft **Decision model** (`decision-1.1` on Microsoft Foundry) works dif
 
 This post walks through a small .NET 10 console app I built to try it: the `10-Microsft-Decision-Model` project in my [AI Apps Collection](https://github.com/jijith1309/ai-apps-collection/tree/master/10-Microsft-Decision-Model).
 
-## What It Looks Like
+## What it looks like
 
 You type a job title and a short description. The app asks the model how well the contact fits two buyer personas (a CIO, or an IT/Admin manager with decision-making power) and prints the result.
 
@@ -33,7 +34,7 @@ The interesting case is the vague one. "Operations Lead, manages a small team" c
 
 That spread is the main reason to use this model. With a chat completion you would only see "medium". Here you can see that this contact needs more data before anyone acts on it.
 
-## The Request Shape
+## The request shape
 
 The API takes three things:
 
@@ -66,7 +67,7 @@ public record ChoiceQuestion(
 
 `state` is free-form. Here it is just `job_title` and `description`, but it could be a whole contact record with company size, industry and recent activity. The instructions refer to these fields by name (`` `job_title` ``), which helps the model know where to look.
 
-## Writing the Question
+## Writing the question
 
 Most of the work is in the criteria. Each key is a possible answer and each value says when to pick it:
 
@@ -91,7 +92,7 @@ Two things made a difference:
 1. **Name the negatives.** Listing "recruiter, job seeker, vendor/agency" under `not_relevant` is what made the recruiter example come back at 99.9%. Without it, a senior title can drift towards `medium`.
 2. **Always include an "I don't know" option.** `cannot_tell` gives the model somewhere to put its uncertainty. Without it, thin inputs get forced into a real category and the probabilities look more confident than they should.
 
-## Calling the Endpoint
+## Calling the endpoint
 
 There is no SDK involved, just `HttpClient` with a bearer token. Settings come from .NET User Secrets, so nothing sensitive is in the repo:
 
@@ -125,7 +126,7 @@ dotnet user-secrets set "AZURE_MODEL_NAME" "decision-1.1"
 dotnet run
 ```
 
-## What Comes Back
+## What comes back
 
 Here is the raw response for the "Operations Lead" example:
 
@@ -149,7 +150,7 @@ The raw response has two more fields the console app does not use yet:
 - **`confidence`** is one score for the whole decision (0.55 here). It is a simple value to set a threshold on, e.g. only auto-tag contacts above 0.8 and send the rest to a human.
 - **`usage`** shows **210 input tokens and 1 output token**. The model outputs a single token for the decision, which is why the call took under a second. That makes it cheap enough to run on every contact as it comes in.
 
-## Where This Fits
+## Where this fits
 
 The Decision model is not a chat model, and it does not try to be. It is good for **small, repeated, structured judgements** where you already know the possible answers:
 
